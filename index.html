@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Emoji Guessing Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Emoji Guessing Game</h1>
+  <p class="sub">Guess words, movies or objects using emojis.</p>
+
+  <section class="card" aria-label="Game area">
+    <div id="setup">
+      <ul class="rules">
+        <li>Read the emojis and type what they stand for, then press Guess.</li>
+        <li>Each correct answer gives 10 points plus 1 point per second left.</li>
+        <li>A hint shows the first letter but costs 5 points.</li>
+        <li>A wrong answer or running out of time costs a life. You have 3 lives.</li>
+        <li>Answer all 6 rounds to win.</li>
+      </ul>
+      <div class="setup">
+        <label>Category
+          <select id="category">
+            <option value="words">Words</option>
+            <option value="bollywood">Bollywood Movies</option>
+            <option value="movies">Hollywood Movies</option>
+            <option value="food">Food</option>
+            <option value="places">Places</option>
+            <option value="objects">Objects</option>
+            <option value="mixed">Mixed</option>
+          </select>
+        </label>
+        <label>Difficulty
+          <select id="difficulty">
+            <option value="40">Easy (40 s)</option>
+            <option value="25" selected>Medium (25 s)</option>
+            <option value="15">Hard (15 s)</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div id="play" class="hidden">
+      <div class="stats">
+        <div class="stat"><b id="score">0</b><span>Score</span></div>
+        <div class="stat"><b id="round">1/6</b><span>Round</span></div>
+        <div class="stat"><b id="lives" class="lives">❤️❤️❤️</b><span>Lives</span></div>
+        <div class="stat"><b id="time">25</b><span>Seconds</span></div>
+      </div>
+      <div class="timerbar"><div id="timefill"></div></div>
+      <p class="cat" id="catlabel"></p>
+      <div id="emoji" aria-live="polite"></div>
+      <div id="pattern"></div>
+      <div class="row">
+        <input id="guess" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer" aria-label="Your answer">
+        <button id="guessBtn" class="primary">Guess</button>
+      </div>
+      <div class="row controls">
+        <button id="hintBtn">Hint (-5)</button>
+        <button id="skipBtn">Skip (-1 life)</button>
+      </div>
+    </div>
+
+    <div id="result">
+      <h2 id="resultTitle"></h2>
+      <p id="resultText"></p>
+    </div>
+
+    <p id="msg" role="status"></p>
+
+    <div class="row controls">
+      <button id="startBtn" class="primary">Start game</button>
+      <button id="restartBtn" class="hidden">Restart</button>
+      <button id="resetBtn">Reset high score</button>
+      <button id="soundBtn" aria-pressed="true">Sound: on</button>
+    </div>
+    <p class="cat" style="margin-top:14px">High score: <b id="high">0</b></p>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
